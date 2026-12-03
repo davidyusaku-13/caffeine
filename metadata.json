@@ -1,0 +1,8 @@
+{
+  "uuid": "caffeine@davidyusaku",
+  "name": "Caffeine",
+  "description": "Keep the machine awake: while enabled, blocks screen blanking, idle and automatic suspend.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "session-modes": ["user", "unlock-dialog"],
+  "version": 1
+}
