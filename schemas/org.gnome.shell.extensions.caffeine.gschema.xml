@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.caffeine" path="/org/gnome/shell/extensions/caffeine/">
+    <key name="enabled" type="b">
+      <default>false</default>
+      <summary>Keep the machine awake</summary>
+      <description>Whether Caffeine is on. Kept across logins and reboots.</description>
+    </key>
+  </schema>
+</schemalist>

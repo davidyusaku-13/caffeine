@@ -31,7 +31,7 @@ class CaffeineToggle extends QuickToggle {
 
 const CaffeineIndicator = GObject.registerClass(
 class CaffeineIndicator extends SystemIndicator {
-    constructor(onIcon, offIcon) {
+    constructor(settings, onIcon, offIcon) {
         super();
 
         this._icon = this._addIndicator();
@@ -45,6 +45,12 @@ class CaffeineIndicator extends SystemIndicator {
         this._cookie = null;
         this._pending = null;
         this._toggle.connect('notify::checked', () => this._sync());
+
+        // Restore the saved state (inhibiting right away if it was on) and
+        // save every change, so the toggle survives logouts and reboots.
+        this._settings = settings;
+        this._settings.bind('enabled', this._toggle, 'checked',
+            Gio.SettingsBindFlags.DEFAULT);
     }
 
     _sync() {
@@ -114,6 +120,8 @@ class CaffeineIndicator extends SystemIndicator {
     }
 
     destroy() {
+        Gio.Settings.unbind(this._toggle, 'checked');
+        this._settings = null;
         this._uninhibit();
         this.quickSettingsItems.forEach(item => item.destroy());
         super.destroy();
@@ -125,7 +133,7 @@ export default class CaffeineExtension extends Extension {
         const icon = name => Gio.FileIcon.new(
             this.dir.get_child('icons').get_child(`${name}.svg`));
 
-        this._indicator = new CaffeineIndicator(
+        this._indicator = new CaffeineIndicator(this.getSettings(),
             icon('caffeine-on-symbolic'), icon('caffeine-off-symbolic'));
         Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicator);
     }
